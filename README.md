@@ -21,7 +21,7 @@ Each Monte Carlo step:
 3. Accept or reject an allowed move with the Metropolis rule: always accept if the energy doesn't go up, otherwise accept with probability e<sup>−ΔE/T</sup>. A rejected move is undone.
 4. Record T, E and a copy of the protein.
 
-The run stops when T reaches T<sub>final</sub>, which takes about τ · ln(T<sub>start</sub>/T<sub>final</sub>) steps with the exponential schedule.
+The run stops when T reaches T<sub>final</sub>. That takes about τ · ln(T<sub>start</sub>/T<sub>final</sub>) steps with the exponential schedule, τ · (1 − T<sub>final</sub>/T<sub>start</sub>) with linear and τ · (T<sub>start</sub>/T<sub>final</sub> − 1) with inverse.
 
 ## Files
 
@@ -84,3 +84,21 @@ Running `python src/protein_folding_toolkit.py` with the settings above (startin
 | ![Starting structure of the protein](figures/initial_structure.png) | ![Final structure of the protein](figures/final_structure.png) |
 | **Cooling schedule** | **Energy** |
 | ![Temperature against Monte Carlo step](figures/cooling_schedule.png) | ![Energy against Monte Carlo step](figures/energy.png) |
+
+### Linear and inverse schedules
+
+These are the same starting shape and seed with `schedule_name = 'linear'` and `'inverse'`. The same `tau` gives very different run lengths for each schedule, so `tau` is set to make every run about 7,000 steps long:
+
+| Schedule | `tau` | Monte Carlo steps | Final energy |
+|---|---|---|---|
+| exponential | 1000 | 6,908 | −8 |
+| linear | 7000 | 6,994 | −6 |
+| inverse | 7 | 6,993 | −7 |
+
+With `tau = 1000`, the linear run would stop after 1,000 steps. The inverse run would need 999,000 steps, which is over the 500,000-step limit, so it stops with an error.
+
+| Linear (`tau = 7000`) | Inverse (`tau = 7`) |
+|---|---|
+| ![Final structure with the linear schedule](figures/final_structure_linear.png) | ![Final structure with the inverse schedule](figures/final_structure_inverse.png) |
+| ![Temperature against Monte Carlo step, linear schedule](figures/cooling_schedule_linear.png) | ![Temperature against Monte Carlo step, inverse schedule](figures/cooling_schedule_inverse.png) |
+| ![Energy against Monte Carlo step, linear schedule](figures/energy_linear.png) | ![Energy against Monte Carlo step, inverse schedule](figures/energy_inverse.png) |
