@@ -18,6 +18,7 @@ from protein import Protein
 Tstart = 100 # initial temperature, in units of |epsilon|/k_B
 Tfinal = 0.1 # final temperature: the run stops once T reaches this
 tau = 1000 # time constant of the cooling schedule, in Monte Carlo steps
+max_steps = 500000 # maximum number of monte carlo steps
 schedule_name = 'exponential' # or 'linear' or 'inverse'
 moves = 'RUUULURRRDDRDRR' # starting shape: one letter per bond, R = right, L = left, U = up, D = down
 width, height = 25, 25 # lattice size, in sites
@@ -72,7 +73,7 @@ if __name__ == "__main__":
     seed(seed_num)
     initialProtein, N = build_protein(moves, width, height)
     initialProtein.Plot(title='Protein: Initial State')
-    stateList, tList, tempList, EList = discreteAnnealing(initialProtein, tau, Tstart, Tfinal, schedule)
+    stateList, tList, tempList, EList = discreteAnnealing(initialProtein, tau, Tstart, Tfinal, schedule, max_steps=max_steps)
     #plot_states(stateList)
     stateList[-1].Plot(title='Protein: Final State')
 
