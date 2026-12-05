@@ -30,6 +30,8 @@ The run stops when T reaches T<sub>final</sub>. That takes about τ · ln(T<sub>
 | [`src/protein_folding_toolkit.py`](src/protein_folding_toolkit.py) | The settings, `build_protein(moves)` for the starting shape, `plot_states()` for the animation. Running it runs the simulation. |
 | [`src/protein.py`](src/protein.py) | The `Protein` class: monomer positions, `is_valid()`, `calc_energy()` and `Plot()`. |
 | [`src/annealing_functions.py`](src/annealing_functions.py) | `acceptance()` (Metropolis rule), the cooling schedules `exponential_cooling()`, `linear_cooling()` and `inverse_cooling()`, and `discreteAnnealing()` (the simulation loop). |
+| [`test/tests.py`](test/tests.py) | Tests of the simulation. Running it runs them all. |
+| [`test/analysis.py`](test/analysis.py) | Runs the simulation 50 times per case and prints the final energy and run time (about 20 seconds). |
 
 ## Running it
 
@@ -55,13 +57,14 @@ The settings are at the top of `protein_folding_toolkit.py`:
 Tstart = 100                   # initial temperature
 Tfinal = 0.1                   # final temperature: the run stops once T reaches this
 tau = 1000                     # time constant of the cooling schedule, in Monte Carlo steps
+max_steps = 500000             # maximum number of Monte Carlo steps
 schedule_name = 'exponential'  # or 'linear' or 'inverse'
 moves = 'RUUULURRRDDRDRR'      # starting shape: one letter per bond (see below)
 width, height = 25, 25         # lattice size, in sites
 seed_num = 1                   # seed for the random number generator
 ```
 
-Bad settings stop the run before it starts, with an error saying what's wrong: a `schedule_name` other than these three, temperatures that aren't positive, `Tfinal` not below `Tstart`, `tau` not positive, or a schedule that wouldn't reach `Tfinal` within 500,000 steps.
+Bad settings stop the run before it starts, with an error saying what's wrong: a `schedule_name` other than these three, temperatures that aren't positive, `Tfinal` not below `Tstart`, `tau` not positive, or a schedule that wouldn't reach `Tfinal` within `max_steps` steps.
 
 ### Starting shape
 
