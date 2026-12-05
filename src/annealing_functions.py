@@ -107,6 +107,9 @@ def discreteAnnealing(initialProtein: Protein, tau, Tstart, Tfinal, schedule=exp
                 protein.coords[i] = old
 
         EList.append(E)
-        stateList.append(Protein(protein.coords, protein.width, protein.height))
+        if stateList[-1].coords == protein.coords:
+            stateList.append(stateList[-1]) # nothing moved, so reuse the last copy
+        else:
+            stateList.append(Protein(protein.coords, protein.width, protein.height))
 
     return stateList, tList, tempList, EList
