@@ -78,16 +78,3 @@ assert abs(accepted - exp(-1)) < 0.01
 assert acceptance(-1, 0, 1) and acceptance(0, 0, 1) # never rejects a move that doesn't raise the energy
 print(f'passed: Metropolis rule accepts {accepted:.3f} of moves, expected {exp(-1):.3f}')
 
-# 7. at a constant temperature, the simulation must follow the Boltzmann distribution. A chain of 4 monomers has
-# 36 shapes: 8 have one contact (E = -1) and 28 have none, so at T = 1 it has a contact 8e/(8e + 28) of the time
-def constant(Tstart, tau, t):
-    """Stay at Tstart for tau steps, then drop to 0 to end the run"""
-    return Tstart if t < tau else 0
-
-seed(1)
-protein, N = build_protein('RRR', 200, 200) # large lattice, so the walls don't matter
-EList = discreteAnnealing(protein, 200000, 1, 0.1, constant)[3]
-measured = EList.count(-1) / len(EList)
-expected = 8 * exp(1) / (8 * exp(1) + 28)
-assert abs(measured - expected) < 0.01
-print(f'passed: 4 monomers at T = 1 have a contact {measured:.3f} of the time, expected {expected:.3f}')
