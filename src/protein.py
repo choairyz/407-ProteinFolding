@@ -17,12 +17,15 @@ epsilon = -1
 class Protein:
     """A single chain of monomers on a width x height rectangular lattice, stored as a list of (x, y) sites
     in chain order: monomer i is bonded to monomers i-1 and i+1. Sites run from (0, 0) to (width-1, height-1)"""
-    def __init__(self, coords: list[tuple[int, int]], width=25, height=25):
+    def __init__(self, coords: list[tuple[int, int]], width=25, height=25, E=None):
         self.coords = [tuple(site) for site in coords] # monomer coordinates
         self.width = width # lattice width
         self.height = height # lattice height
-        self.is_valid() # check if specified protein arrangement is allowed
-        self.energy = self.calc_energy() # protein energy: epsilon (negative) for each pair of adjacent monomers that aren't bonded
+        if E==None:
+            self.energy = self.calc_energy() # protein energy: epsilon (negative) for each pair of adjacent monomers that aren't bonded
+            self.is_valid() # check if specified protein arrangement is allowed
+        else:
+            self.energy=E
 
     def is_valid(self):
         """Check the chain fits the model: every monomer inside the lattice, no two on the same site, and each
