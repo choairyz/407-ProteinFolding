@@ -21,7 +21,7 @@ class Protein:
         self.coords = [tuple(site) for site in coords] # monomer coordinates
         self.width = width # lattice width
         self.height = height # lattice height
-        if E==None:
+        if E is None:
             self.energy = self.calc_energy() # protein energy: epsilon (negative) for each pair of adjacent monomers that aren't bonded
             self.is_valid() # check if specified protein arrangement is allowed
         else:
