@@ -78,13 +78,17 @@ if __name__ == "__main__":
     stateList[-1].Plot(title='Protein: Final State')
 
     plt.plot(tList, tempList, color='orange')
-    plt.xlabel('Monte Carlo step')
-    plt.ylabel(r'Temperature $T$ ($|\epsilon|/k_B$)')
-    plt.title(f'Cooling Schedule ({schedule_name})')
+    plt.xlabel('Monte Carlo step', fontsize=18)
+    plt.ylabel(r'Temperature $T$ ($|\epsilon|/k_B$)', fontsize=18)
+    plt.title(f'Cooling Schedule ({schedule_name})', fontsize=18)
+    plt.tick_params(labelsize=14)
+    plt.tight_layout() # keeps the labels inside the window
     plt.show()
 
     plt.plot(tList, EList, color='red')
-    plt.xlabel('Monte Carlo step')
-    plt.ylabel(r'Energy $E$ ($|\epsilon|$)')
-    plt.title('Protein energy during simulated annealing')
+    plt.xlabel('Monte Carlo step', fontsize=18)
+    plt.ylabel(r'Energy $E$ ($|\epsilon|$)', fontsize=18)
+    plt.title('Protein energy during simulated annealing', fontsize=18)
+    plt.tick_params(labelsize=14)
+    plt.tight_layout() # keeps the labels inside the window
     plt.show()

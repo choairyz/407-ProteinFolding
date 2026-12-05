@@ -66,7 +66,9 @@ class Protein:
         ax.set_xticks(range(self.width), minor=True)
         ax.set_yticks(range(self.height), minor=True)
         ax.grid(which='both', color='lightgray', linewidth=0.5)
-        plt.title(rf"{title}, Energy = ${-1 * self.energy}\epsilon$")
+        plt.title(rf"{title}, Energy = ${-1 * self.energy}\epsilon$", fontsize=18)
+        plt.tick_params(labelsize=14)
         if show:
+            plt.tight_layout()
             plt.show()
     
