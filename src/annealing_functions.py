@@ -57,8 +57,8 @@ def discreteAnnealing(initialProtein: Protein, tau, Tstart, Tfinal, schedule=exp
         raise ValueError(f"Error: the cooling schedule doesn't reach Tfinal = {Tfinal} within max_steps = {max_steps} steps; "
                          "use a smaller tau, a higher Tfinal or a larger max_steps")
 
-    protein = initialProtein
-    stateList = [protein] # the protein at every step
+    protein = Protein(initialProtein.coords, initialProtein.width, initialProtein.height, E=initialProtein.energy) # a copy, so initialProtein isn't changed
+    stateList = [initialProtein] # the protein at every step
 
     # track temperature and time for plotting cooling schedule
     tempList = []
