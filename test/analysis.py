@@ -25,6 +25,7 @@ def repeat(label, moves=default, size=25, schedule=exponential_cooling, tau=1000
     """Run the simulation `runs` times on a size x size lattice and print the results"""
     protein, N = build_protein(moves, size, size)
     energies = [] # final energy of each run
+    lowest = [] # lowest energy reached during each run
     times = [] # time taken by each run, in ms
     for seed_num in range(runs):
         seed(seed_num)
@@ -32,7 +33,10 @@ def repeat(label, moves=default, size=25, schedule=exponential_cooling, tau=1000
         stateList, tList, tempList, EList = discreteAnnealing(protein, tau, Tstart, 0.1, schedule)
         times.append(1000 * (time.time() - start))
         energies.append(EList[-1])
-    print(f'{label:<25} mean E = {mean(energies):5.2f}   std = {stdev(energies):.2f}   time = {mean(times):.0f} ms')
+        lowest.append(min(EList))
+    stayed = sum(E == low for E, low in zip(energies, lowest)) # runs that ended at the lowest energy they reached
+    print(f'{label:<25} mean E = {mean(energies):5.2f}   std = {stdev(energies):.2f}   '
+          f'lowest E = {mean(lowest):5.2f}   ended there = {stayed}/{runs}   time = {mean(times):.0f} ms')
 
 
 if __name__ == "__main__":
