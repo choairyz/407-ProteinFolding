@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent / 'src')) # so the files in src can be imported
 from random import seed
-from statistics import mean, median, stdev
+from statistics import mean, stdev
 import time
 from annealing_functions import discreteAnnealing, exponential_cooling, linear_cooling, inverse_cooling
 from protein_folding_toolkit import build_protein
@@ -32,7 +32,7 @@ def repeat(label, moves=default, size=25, schedule=exponential_cooling, tau=1000
         stateList, tList, tempList, EList = discreteAnnealing(protein, tau, Tstart, 0.1, schedule)
         times.append(1000 * (time.time() - start))
         energies.append(EList[-1])
-    print(f'{label:<25} mean E = {mean(energies):5.2f}   std = {stdev(energies):.2f}   time = {median(times):.0f} ms')
+    print(f'{label:<25} mean E = {mean(energies):5.2f}   std = {stdev(energies):.2f}   time = {mean(times):.0f} ms')
 
 
 if __name__ == "__main__":
