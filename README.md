@@ -28,7 +28,7 @@ The run stops when T reaches T<sub>final</sub>. That takes about τ · ln(T<sub>
 | File | Contents |
 |---|---|
 | [`src/protein_folding_toolkit.py`](src/protein_folding_toolkit.py) | The settings, `build_protein(moves)` for the starting shape, `plot_states()` for the animation. Running it runs the simulation. |
-| [`src/protein.py`](src/protein.py) | The `Protein` class: monomer positions, `is_valid()`, `calc_energy()` and `Plot()`. If the energy is already known, it can be passed as `E`, which skips `is_valid()` and `calc_energy()` and makes the annealing faster. |
+| [`src/protein.py`](src/protein.py) | The `Protein` class: monomer positions, `is_valid()`, `calc_energy()` and `Plot()`. |
 | [`src/annealing_functions.py`](src/annealing_functions.py) | `acceptance()` (Metropolis rule), the cooling schedules `exponential_cooling()`, `linear_cooling()` and `inverse_cooling()`, and `discreteAnnealing()` (the simulation loop). |
 | [`test/tests.py`](test/tests.py) | Tests of the simulation. Running it runs them all. |
 | [`test/analysis.py`](test/analysis.py) | Runs the simulation 50 times per case and prints the final energy and run time (about 20 seconds). |
